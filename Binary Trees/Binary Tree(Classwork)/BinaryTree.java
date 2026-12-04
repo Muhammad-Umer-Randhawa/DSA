@@ -1,4 +1,6 @@
+import java.util.LinkedList;
 import java.util.Objects;
+import java.util.Queue;
 
 public class BinaryTree{
     Object root;
@@ -56,6 +58,22 @@ public class BinaryTree{
         if(right != null) st.append(right.toPostString());
         st.append(root).append(" ");
         return st.toString();
+    }
+    public String toLevelString() {
+        StringBuilder st = new StringBuilder();
+        Queue<BinaryTree> queue = new LinkedList<>();
+        queue.add(this);
+        while (!queue.isEmpty()) {
+            BinaryTree x = queue.remove();
+            st.append(x.root).append(" ");
+            if (x.left != null)  queue.add(x.left);
+            if (x.right != null) queue.add(x.right);
+        }
+        return st.toString();
+    }
+
+    public static void levelOrderPrint(BinaryTree tree) {
+        if (tree != null) System.out.println(tree.toLevelString().trim());
     }
     public boolean isLeaf(){
         if(left == null && right == null){
