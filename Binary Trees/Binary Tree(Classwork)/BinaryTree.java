@@ -35,7 +35,7 @@ public class BinaryTree{
     public String toPreString(){
         StringBuffer st = new StringBuffer();
         st.append(root).append(" ");
-        if(left != null){ // implicitly trying to call left waly tree ka toString, beduas eleft aik BinaryTree ka object hy and they are recursive, agar left bhi aik tree tu uss mein bhi function call hoga seperately.
+        if(left != null){ // implicitly trying to call left waly tree ka toString, because left  aik BinaryTree ka object hy and they are recursive, agar left bhi aik tree tu uss mein bhi function call hoga seperately.
             st.append(left.toPreString());
         }
         if(right != null){
