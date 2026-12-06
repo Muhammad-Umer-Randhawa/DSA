@@ -70,4 +70,22 @@ public class AVLTree {
         key = left.key;
         left = left.left;
     }
+    public String preOrder() {
+        if (this == NIL) return "";
+        return key + " " + left.preOrder() + right.preOrder();
+    }
+
+    public static void main(String[] args) {
+        AVLTree ll = new AVLTree(30); ll.add(20); ll.add(10);
+        System.out.println("LL: " + ll.preOrder().trim());   // 20 10 30
+
+        AVLTree rr = new AVLTree(10); rr.add(20); rr.add(30);
+        System.out.println("RR: " + rr.preOrder().trim());   // 20 10 30
+
+        AVLTree lr = new AVLTree(30); lr.add(10); lr.add(20);
+        System.out.println("LR: " + lr.preOrder().trim());   // 20 10 30
+
+        AVLTree rl = new AVLTree(10); rl.add(30); rl.add(20);
+        System.out.println("RL: " + rl.preOrder().trim());   // 20 10 30
+    }
 }
